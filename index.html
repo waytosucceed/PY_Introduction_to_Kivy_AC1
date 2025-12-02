@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Introduction to Kivy</h1>
+    <div class="container mt3" style="line-height: 2.5rem;">
+        
+        <p>
+            Up till now, we’ve seen how to create web apps in Python using <b>Streamlit</b>. But not all apps run in the browser; some run directly on desktops and mobile devices.
+<br>Python has several libraries for building such apps. Some are very simple but limited, while others are extremely powerful but harder to learn. Today, we’ll focus on a library named <b> Kivy</b>, which allows you to take your Python skills beyond scripts and into full-fledged applications
+        </p>
+        
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>What is Kivy?</u></h2>
+       <p>
+        <b style="color: blueviolet;">Kivy</b> is a Python library that lets you build interactive apps with buttons, text boxes, images, and more. The best part? With the same code, your app can run on:
+       </p>
+       <ul>
+        <li>Windows</li>
+<li>Mac</li>
+<li>Linux</li>
+<li>Android</li>
+<li>iOS </li>
+
+       </ul>
+       <p>
+        You don’t need to learn other programming languages; Python is enough.
+       </p>
+       
+       
+       <br>
+
+       <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>What are we Building Today?</u></h2>
+       <p>
+        Today, we will create a Magic Button App that:
+       </p>
+       <ul>
+        <li>Displays a button and a counter label.</li>
+        <li>Increases the counter when the button is pressed.</li>
+       </ul>
+       <p>
+        Let’s get started!
+       </p>
+<br>
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Building Magic Button App</u></h2>
+        <p>
+          <b style="color: rgb(45, 153, 117);">Step 1: Create Project Folder and File</b>
+        </p>
+        <ul>
+            <li>Create a folder named MagicButtonApp.</li>
+            <li>Inside the folder, create a Python file named <span style="color: blue;"><u>main.py</u></span></li>
+        </ul>
+        <img width="35%" src="./images/Image_1.png" alt="">
+        <br><br><p>
+           <B style="color: rgb(45, 153, 117);"> Step 2: Install Kivy</B>
+<br>Open the terminal and run the following command to install <b style="color: blueviolet;">Kivy</b>:
+<br><b style="color: blueviolet;">pip install kivy</b>
+<br><img width="60%" src="./images/Image_2.png" alt="">
+        </p>
+
+        <p>
+            <B style="color: rgb(45, 153, 117);">Step 3: Import the App Class</B>
+<br>Let's begin by importing the <b style="color: blueviolet;">App</b> class from <b style="color: blueviolet;">kivy.app</b>.
+<br><b style="color: blueviolet;">App:</b> This is the foundation of every Kivy application. It provides the main structure that every Kivy app needs.
+<br><img width="35%" src="./images/Image_3.png" alt="">
+<br>
+<br><B style="color: rgb(45, 153, 117);">Step 4: Create the MagicButtonApp Class</B>
+<br><b style="color: rgb(45, 153, 117);">Defining MagicButtonApp Class:</b>
+<br>In Kivy, every app is built as a class that inherits from the <b style="color: blueviolet;">App</b> class. Let’s create a class named <b>MagicButtonApp</b> that inherits from the <b>App</b> class.
+<br><img width="30%" src="./images/Image_4.png" alt="">
+<br><br><b style="color: rgb(45, 153, 117);">Adding build() method in MagicButtonApp class:</b>
+<br>Inside the class, we will create <b style="color: blueviolet;">build()</b> method. This is where we will create and return the main interface of our app. 
+<br><b style="color: red;">But why build() method specifically? </b>
+<br>The <b>build()</b> method comes from Kivy’s <b>App</b> class, which your app class inherits from. Kivy calls <b>App.build()</b> automatically when the app starts. By overriding this method in your subclass, you tell Kivy what to display. If you use a different method name (like create_interface()), it will never be called because Kivy is specifically looking for the build() implementation from the App.
+<br>Let’s create the <b>build()</b> method and add <b>pass</b> inside the method for now.
+<br><img width="35%" src="./images/Image_5.png" alt="">
+
+<br>
+<br><b style="color: rgb(45, 153, 117);">Step 5: Run Your Kivy App</b>
+<br>Even though we haven’t added any widgets yet, let’s test that our app structure works.
+<br>To launch the app, we create an instance of our <b>MagicButtonApp</b> class and call its <b style="color: blueviolet;">run()</b> method.
+<br><b style="color: red;">What is the run() method?</b>
+<br>The <b style="color: blueviolet;">run()</b> method is defined in Kivy’s App class, and when you call it, Kivy takes care of setting everything up — including automatically calling your build() method to get the root widget to display.
+<br>We’ve learned that to call a method of a class, we usually create an object and then call its methods. For example:
+        </p>
+        <p style="text-align: center;">
+            obj = MyClass()
+<br> obj.some_method()
+        </p>
+        <p>
+            But since in our current code we need to call run() once and don’t need to keep the object for later, we can do both steps in one line:
+        </p>
+
+<p style="text-align: center;">
+    MagicButtonApp().run()
+    <br><img width="35%" src="./images/Image_6.png" alt="">
+</p>
+<p>
+
+
+<br><b>Output:</b>
+<br><img width="70%" src="./images/Image_7.gif" alt="">
+<br>
+<br><b style="color: rgb(45, 153, 117);">Step 6: Understanding Widgets</b>
+<br>In Kivy, everything you see on the screen — buttons, labels, text inputs, or even layouts — is called a <b style="color: blueviolet;">widget</b>.
+<br><b style="color: blueviolet;">Widget:</b> A building block for your app’s user interface. Each widget can display content, handle user input, or arrange other widgets.
+<br>Some common types of widgets we’ll use:
+
+        </p>
+        <ul>
+            <li><b style="color: blueviolet;">Label</b> – Displays text</li>
+            <li><b style="color: blueviolet;">Button</b> – Lets users click to trigger actions</li>
+            <li><b style="color: blueviolet;">Layout (e.g., BoxLayout)</b> – Arranges other widgets on the screen</li>
+        </ul>
+        <p>
+            <b style="color: rgb(45, 153, 117);">Step 7: Add a Label Widget</b>
+<br>Let’s add a label widget. To do that, we need to import <b style="color: blueviolet;">Label</b> from <b style="color: blueviolet;">kivy.uix.label</b>
+<br><img width="33%" src="./images/Image_8.png" alt="">
+<br>
+<br><b style="color: blueviolet;">Label:</b> Creates a text display widget that shows text on screen. We can customize its appearance and update its content.
+<br><b style="color: rgb(53, 161, 53);"><u>Syntax:</u></b>
+<br>self.label_name = Label(text, font_size, color, bold, halign, valign)
+
+        </p>
+        <ul>
+            <li><b>text(string):</b> The text to display on the label</li>
+            <li><b>font_size(number):</b> Size of the text in pixels</li>
+            <li><b>color(tuple):</b> Text color in RGBA format (red, green, blue, alpha) with values 0.0-1.0 where alpha controls opacity (1 = fully visible, 0 = fully transparent)</li>
+        </ul>
+        <p>
+            <b style="color: brown;"><i>Note:</i></b> Kivy uses 0.0-1.0 for each channel, so if your RGB values are 0-255, divide each by 255.
+        </p>
+        <ul>
+            <li><b>bold(boolean):</b> Makes text bold if True</li>
+            <li><b>halign(string):</b> Horizontal alignment - 'left', 'center', 'right'</li>
+            <li><b>valign(string):</b> Vertical alignment - 'top', 'middle', 'bottom'</li>
+        </ul>
+
+        <p>
+            Let’s add a label that shows "Hello Coder!" in white, with a font size of 24. We’ll store it in <b>self.label</b> so we can easily access or update it later from other methods.
+<br><img width="60%" src="./images/Image_9.png" alt="">
+<br><br><b>Output:</b>
+<br><img width="40%" src="./images/Image_10.png" alt="">
+<br>
+<br><b style="color: rgb(45, 153, 117);">Step 8: Returning Widgets</b>
+<br>The reason our label didn't appear is that we didn’t returned it from the <b>build()</b> method. The build() method must return the main widget that will be displayed on screen. Kivy takes this returned widget and shows it in the app window.
+<br>Let's return self.label
+<br><img width="60%" src="./images/Image_11.png" alt="">
+<br>
+<br><b>Output:</b>
+<br><img width="40%" src="./images/Image_12.png" alt="">
+
+
+
+<br><br><b style="color: rgb(45, 153, 117);">Step 9: Import and Create a Button Widget</b>
+<br>Let's import <b style="color: blueviolet;">Button</b> from <b style="color: blueviolet;">kivy.uix.button</b> to create a clickable button.
+<br><img width="40%" src="./images/Image_13.png" alt="">
+<br><br><b style="color: blueviolet;">Button:</b> Creates a clickable button widget that users can interact with. We can customize its text, size, and color.
+<br><b style="color: rgb(53, 161, 53);"><u>Syntax:</u></b>
+<br>self.button_name = Button(text, font_size, background_color, size_hint, size, disabled, bold)
+
+        </p>
+        <ul>
+<li><b>text(string):</b> The text displayed on the button</li>
+<li><b>font_size(number):</b> Size of the button text in pixels</li>
+<li><b>background_color(tuple):</b> Button color in RGBA format with values 0.0-1.0</li>
+<li><b>size_hint(tuple):</b> Relative size as (width_fraction, height_fraction)</li>
+<li><b>size(tuple):</b> Fixed size in pixels as (width, height)</li>
+<li><b>disabled(boolean):</b> If True, button cannot be clicked</li>
+<li><b>bold(boolean):</b> Makes button text bold if True      </li>     
+        </ul>
+        <p>
+            Now let's create a button alongside our label. For now, let's test the button by itself to see how it looks.
+<br><img width="75%" src="./images/Image_14.png" alt="">
+<br><br>In Kivy, the <b style="color: blueviolet;">build()</b> method can return only one widget at a time. Let’s return <b>self.button</b> instead of <b>self.label</b> and see what happens.
+<br><img width="75%" src="./images/Image_15.png" alt=""><br>
+<br><b>Output:</b>
+<br><img width="40%" src="./images/Image_16.png" alt="">
+
+<br>
+<br><b style="color: rgb(45, 153, 117);">Step 10: Import Layout Widget</b>
+<br>Currently, we can only display either a label OR a button. To show both widgets together, we need a layout container. 
+<br>Kivy provides many layout classes, such as:
+
+        </p>
+        <ul>
+<li><b>BoxLayout</b> – Arranges widgets in a single row or a single column (linear layout).</li>
+<li><b>GridLayout</b> – Arranges widgets in a grid (rows × columns).</li>
+<li><b>StackLayout</b> – Stacks widgets next to each other, wrapping as needed.</li>
+<li><b>FloatLayout</b> – Positions widgets using absolute coordinates.</li>
+<li><b>AnchorLayout</b> – Positions widgets relative to one corner/edge/center.</li>
+<li><b>RelativeLayout</b> – Positions widgets relative to each other.</li>
+        </ul>
+
+        <p>
+            Let's now import <b style="color: blueviolet;">BoxLayout</b> from <b style="color: blueviolet;">kivy.uix.boxlayout</b> to organize our widgets.
+<br><img width="70%" src="./images/Image_17.png" alt="">
+<br><br><b style="color: blueviolet;">BoxLayout:</b> A layout widget that arranges its children in a single row or column. It helps us organize widgets on screen.
+<br><b style="color: rgb(53, 161, 53);"><u>Syntax:</u></b>
+<br>self.layout_name = BoxLayout(orientation, padding, spacing, size_hint, pos_hint)
+
+        </p>
+        <ul>
+            <li><b>orientation (string):</b> 'vertical' arranges widgets top to bottom, 'horizontal' arranges left to right</li>
+<li><b>padding (number or list):</b> Space around the edges in pixels</li>
+<li><b>spacing(number):</b> Space between widgets in pixels</li>
+<li><b>size_hint(tuple):</b> Relative size of the layout itself</li>
+<li><b>pos_hint(dict):</b> Position hints like {'center_x': 0.5, 'center_y': 0.5}</li>
+        </ul>
+
+        <p>
+          Now, let’s create a <b>BoxLayout</b> to hold both our label and button.
+<br>We’ll store it in <b>self.layout</b> so that we can access or modify it later if needed.
+<br>We’ll also set:
+  
+        </p>
+        <ul>
+            <li>orientation="vertical" → Stacks widgets top-to-bottom</li>
+<li>padding=20 → Adds space between the layout edges and its contents</li>
+<li>spacing=20 → Adds space between widgets inside the layout</li>
+<img width="70%" src="./images/Image_18.png" alt="">
+        </ul>
+        <p>
+            <b style="color: rgb(45, 153, 117);">Step 11: Add Widgets to Layout</b>
+<br>To place widgets inside a layout, we call the <b style="color: blueviolet;">add_widget()</b> method on the layout object.
+<br><b style="color: blueviolet;">add_widget():</b> This method is defined in Kivy’s Layout class (which BoxLayout inherits from), so any layout object, like our self.layout — can use it.
+<br><img width="70%" src="./images/Image_19.png" alt="">
+
+<br><br>Now, let’s return <b>self.layout</b> instead of <b>self.button</b> and check the output.
+<br><img width="75%" src="./images/Image_20.png" alt="">
+<br><b>Output:</b>
+<br><img width="40%" src="./images/Image_21.png" alt="">
+
+<br>
+<br><b style="color: rgb(45, 153, 117);">Step 12: Make the Button Respond to Clicks</b>
+<br><b style="color: rgb(45, 153, 117);">Bind the Button’s Event</b>
+<br>We want our button to do something when clicked. In Kivy, we use the <b style="color: blueviolet;">bind()</b> method to connect a widget’s event to a function.
+<br><b style="color: rgb(53, 161, 53);"><u>Syntax:</u></b>
+<br>widget.bind(event_name=function_name)
+
+        </p>
+        <ul>
+            <li><b>event_name (string):</b> The name of the event to respond to, e.g., on_press for a button press.</li>
+            <li><b>function_name (function):</b> The function that should run when the event occurs.</li>
+        </ul>
+        <p>
+            Let's use <b>bind()</b> to call the method <b>on_click()</b> when the button is pressed.
+<br><img width="70%" src="./images/Image_22.png" alt="">
+<br>
+<br><b style="color: rgb(45, 153, 117);">Define the on_click() Method</b>
+<br>Now, we will define the <b>on_click()</b> method inside the <b>MagicButtonApp</b> class.
+<br><img width="75%" src="./images/Image_23.png" alt="">
+<br><b>Parameters of on_click():</b>
+
+        </p>
+        <ul>
+            <li><b>self:</b> Refers to the current instance of MagicButtonApp.</li>
+            <li><b>instance:</b> Refers to the widget that triggered the event. In this case, it will be the button that was pressed.</li>
+        </ul>
+        <p>
+            <b style="color: brown;"><i>Note:</i></b> The <b>instance</b> parameter is mandatory because Kivy automatically passes the widget that triggered the event to the function.
+<br>Let’s print <b>instance</b> and see what we get.
+<br><img width="42%" src="./images/Image_24.png" alt="">
+<br>
+<br><b>Output:</b>
+<br><img width="60%" src="./images/Image_25.png" alt="">
+<br>You’ll see instance printed in the terminal. It will look something like < kivy.uix.button.Button object at 0x...> — meaning it’s the button object itself.
+<br><br><b style="color: rgb(45, 153, 117);">Incrementing Counter on Button Click</b>
+<br>Now that we have defined the <b>on_click()</b> method, let’s make it actually do something. We will increase a click counter every time the button is pressed and update the label to show the current count.
+<br>Inside the <b>MagicButtonApp</b> class, define a counter variable <b>self.count</b> in the <b>build()</b> method.
+<br><img width="70%" src="./images/Image_26.png" alt="">
+<br>
+<br><b style="color: rgb(45, 153, 117);">Updating Label Text:</b>
+<br>Now inside the on_click() method, we will increment self.count by 1 and update the label's text using <b style="color: blueviolet;">self.label.text</b>.
+<br><img width="45%" src="./images/Image_27.png" alt="">
+<br>
+<br><b>Output:</b>
+<br><img width="50%" src="./images/Image_28.gif" alt="">
+<br>
+<br><b>Complete Code:</b>
+<br><img width="75%" src="./images/Image_29.png" alt="">
+        </p>
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+<script>
+        // Example error message that looks like HTML
+        const errorMessage = "<actual error message>";
+
+        // Correct way: use textContent to avoid HTML parsing
+        document.getElementById("errorBox").textContent = errorMessage;
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
